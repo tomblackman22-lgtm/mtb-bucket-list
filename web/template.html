@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MTB Quest Map</title>
+<meta name="description" content="390 UK and European mountain bike venues ranked by riding quality, modelled travel time and e-bike fit, with trip hubs, Premier Inn bases and local GPX routes.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/*APP_CSS*/
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <h1>MTB Quest Map</h1>
+    <div class="sub"><b id="nShown">0</b> venues shown · graded like the trails · travel from <b id="originName">/*ORIGIN_NAME*/</b></div>
+    <div class="hgroup">
+      <div class="seg" role="group" aria-label="Region">
+        <button type="button" data-reg="UK" aria-pressed="false">UK</button>
+        <button type="button" data-reg="Europe" aria-pressed="false">Europe</button>
+        <button type="button" data-reg="All" aria-pressed="true">All</button>
+      </div>
+      <button type="button" class="tbtn" id="locBtn" aria-pressed="false"><span class="ln"></span>Local routes</button>
+      <button type="button" class="tbtn" id="piBtn" aria-pressed="true"><span class="dot"></span>Premier Inns</button>
+      <button type="button" class="tbtn" id="filtBtn" aria-pressed="true">Filters</button>
+    </div>
+  </header>
+  <aside id="aside">
+    <details open>
+      <summary>Find a venue</summary>
+      <div class="sec"><input id="q" type="search" placeholder="Name, area, hub or country" autocomplete="off" aria-label="Find a venue"></div>
+    </details>
+    <details open>
+      <summary>Key · tap to hide or show</summary>
+      <div class="sec"><div class="key" id="key"></div></div>
+    </details>
+    <details id="locDet">
+      <summary>Local routes · from Lower Upnor</summary>
+      <div class="sec"><ul class="loclist" id="locList"></ul>
+      <div class="legend2"><span><i></i>Ridden (recorded GPS)</span><span><i class="d"></i>Planned, not yet ridden</span></div></div>
+    </details>
+    <details open>
+      <summary>Country <span class="on" id="onCtry"></span></summary>
+      <div class="sec"><div class="chips" id="ctryChips"></div><div class="fine" id="ctryHint">Tap one or more countries. The map zooms to your selection.</div></div>
+    </details>
+    <details>
+      <summary>Trip &amp; travel <span class="on" id="onTravel"></span></summary>
+      <div class="sec">
+        <div class="lab">Trip length</div>
+        <div class="chips" id="trips"></div>
+        <div class="range">
+          <label class="lab" for="drive">Max travel, one way</label>
+          <output id="driveOut" for="drive">Any</output>
+          <input id="drive" type="range" min="30" max="900" step="15" value="900">
+        </div>
+        <div><label class="lab" for="mode">Travel</label><select id="mode"><option value="">Any</option><option>Drive</option><option>Fly &amp; hire</option></select></div>
+      </div>
+    </details>
+    <details>
+      <summary>Venue &amp; group <span class="on" id="onVenue"></span></summary>
+      <div class="sec">
+        <div><label class="lab" for="type">Type</label><select id="type"><option value="">Any</option></select></div>
+        <div class="row2">
+          <div><label class="lab" for="hire">Bike hire</label><select id="hire"><option value="">Any</option><option value="Y">On site</option><option value="YN">On site or nearby</option><option value="E">E-bike hire</option></select></div>
+          <div><label class="lab" for="abil">Group level</label><select id="abil"><option value="">Any</option><option value="easy">Has green/blue trails</option><option value="hard">Lots of red/black</option></select></div>
+        </div>
+        <div><label class="lab" for="fit">E-MTB fit</label><select id="fit"><option value="">Any</option><option>Great</option><option>Good</option><option>Check</option><option>Poor</option></select></div>
+      </div>
+    </details>
+    <div class="listhead"><div class="lab">Ranked by visit priority</div><button class="chip" id="reset" type="button">Reset filters</button></div>
+    <ul class="list" id="list"></ul>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" role="application" aria-label="Map of mountain bike venues and Premier Inns"></div>
+    <div class="card" id="card" hidden></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/*APP_JS*/
+</script>
+</body>
+</html>

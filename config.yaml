@@ -1,0 +1,50 @@
+# MTB Quest Map - every tunable number in one place.
+# The workbook's Settings sheet is generated from this file, so Excel and Python agree.
+
+origin:
+  name: Hoo Peninsula, Kent
+  lat: 51.41332
+  lon: 0.53304
+
+uk_drive:
+  # Two-step regression fitted to the recorded drive times of 185 UK venues
+  # (ferry/island venues excluded): straight-line km -> road miles -> minutes.
+  # RMS error about 10 min; see tests/test_travel.py for the accuracy check.
+  road_miles_intercept: 5.35
+  road_miles_per_km: 0.7582
+  minutes_intercept: 10.52
+  minutes_per_road_mile: 1.2963
+
+europe_drive:
+  to_folkestone_h: 1.0
+  tunnel_h: 1.0
+  calais: [50.9513, 1.8587]
+  road_factor: 1.18        # road km per straight-line km
+  speed_kmh: 115
+  buffer: 0.15             # applied to the whole journey
+
+fly:
+  enabled: true
+  min_drive_h: 7.0         # only consider flying when the drive is longer than this
+  home_airport: [51.1537, -0.1821]   # London Gatwick
+  to_airport_h: 1.25
+  airport_h: 2.0
+  cruise_kmh: 780
+  taxi_climb_h: 0.35
+  arrival_h: 0.75
+
+scoring:
+  ebike_fit: {Great: 0.3, Good: 0.0, Check: -0.2, Poor: -0.5, "": 0.0}
+  # minutes one way -> (trip length, travel penalty)
+  trip_bands:
+    - {max_min: 150, trip: "Day trip (0 nights)", penalty: 0.0}
+    - {max_min: 300, trip: "Weekend (1–2 nights)", penalty: 0.75}
+    - {max_min: 480, trip: "Long weekend (3 nights)", penalty: 1.5}
+    - {max_min: null, trip: "Trip (4+ nights / ferry)", penalty: 2.25}
+  ferry_min_trip: "Long weekend (3 nights)"
+  tiers:
+    - {min_score: 9.0, tier: "Bucket list"}
+    - {min_score: 8.0, tier: "Must ride"}
+    - {min_score: 7.0, tier: "Worth the trip"}
+    - {min_score: 6.0, tier: "Good if passing"}
+    - {min_score: 0.0, tier: "Local spot"}

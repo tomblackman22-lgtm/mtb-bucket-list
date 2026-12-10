@@ -1,0 +1,19 @@
+# Personal / private material - never committed
+.private/
+data/personal/
+*.personal.*
+source_artifact/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Build outputs that are regenerated (the Pages site in docs/ IS committed)
+build/
+*.xlsx
+!data/sample/*.xlsx
+
+# Local tool config
+.claude/

@@ -1,0 +1,13 @@
+[project]
+name = "mtbquest"
+version = "1.0.0"
+description = "Ranked, travel-modelled planner for 390 UK and European mountain bike venues"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

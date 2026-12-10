@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Privacy scan
+        run: python tools/privacy_scan.py
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Build map, GPX and workbook
+        run: python -m mtbquest build
+        env:
+          PYTHONPATH: src
+      - name: Committed site is up to date
+        run: git diff --exit-code -- docs || (echo "docs/ is stale - run 'make build' and commit" && exit 1)
+      - name: Excel formulas agree with Python (LibreOffice recalculation)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-calc-nogui > /dev/null
+          python tools/verify_workbook.py soffice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MTB_Quest_Map-workbook
+          path: build/MTB_Quest_Map.xlsx
